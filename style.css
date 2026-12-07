@@ -306,7 +306,8 @@ h2.sec-title{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;fo
   .tl-switch{display:flex}
   .tl-legend .mono{display:none}
   .timeline-wrap{overflow:hidden;padding-top:22px}
-  .timeline{margin-left:-364px}
+  .timeline{margin-left:-348px}
+  .tl-card:not(.r){left:calc(50% + 96px)!important}
   .col-head{display:none}
   .tl-card{cursor:pointer;width:calc(100vw - 190px);max-width:230px;padding:8px 24px 8px 11px}
   .tl-card .nm{font-size:12.5px}
@@ -320,6 +321,7 @@ h2.sec-title{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;fo
   .tl-study .tl-connect{transform:scaleX(-1)}
   .tl-study .bar[style*="50% - 52px"]{left:calc(50% + 34px)!important}
   .tl-study .bar[style*="50% - 74px"]{left:calc(50% + 56px)!important}
-  .tl-study .tl-card.r{left:calc(50% + 100px)!important;text-align:left;border-right:2px solid var(--ink)!important;border-left:6px solid var(--c,var(--mint))!important}
+  .tl-study .tl-card.r{left:calc(50% + 96px)!important;text-align:left;border-right:2px solid var(--ink)!important;border-left:6px solid var(--c,var(--mint))!important}
   .tl-study .tl-card.r .pop{text-align:left}
 }
+@media(max-width:420px){#contact h2{font-size:clamp(28px,8.4vw,34px)}.contact-grid>div{min-width:0}}
