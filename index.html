@@ -30,6 +30,7 @@
       <a href="index.html" class="active">Home</a>
       <a href="projects.html">Projects</a>
       <a href="activities.html">Activities</a>
+      <a href="nl/index.html" class="nav-lang" hreflang="nl" lang="nl">NL · Nederlands</a>
     </div>
     <div class="nav-right"><a class="lang-switch" href="nl/index.html" hreflang="nl" lang="nl" title="Nederlandse versie">NL</a><a href="#contact" class="nav-cta">Get in touch →</a></div>
   </div>
@@ -86,6 +87,7 @@
       <span class="mono" style="color:var(--ink-faint)">bars show duration · hover a card for role, dates &amp; details</span>
     </div>
 
+    <div class="tl-switch"><button type="button" data-side="work" class="on" aria-pressed="true">Work &amp; roles</button><button type="button" data-side="study" aria-pressed="false">Study</button></div>
     <div class="timeline-wrap">
       <div class="timeline">
         <div class="spine"></div>
@@ -202,5 +204,28 @@
   </div>
 </section>
 
+<script>
+(function(){
+  var wrap=document.querySelector('.timeline-wrap'); if(!wrap) return;
+  wrap.classList.add('tl-work');
+  document.querySelectorAll('.tl-card.r').forEach(function(c){var m=(c.getAttribute('style')||'').match(/border-right:\s*6px solid ([^;]+)/); if(m) c.style.setProperty('--c',m[1].trim())});
+  document.querySelectorAll('.tl-switch button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tl-switch button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+      wrap.classList.toggle('tl-work',b.dataset.side==='work');
+      wrap.classList.toggle('tl-study',b.dataset.side==='study');
+      document.querySelectorAll('.tl-card.open').forEach(function(c){c.classList.remove('open')});
+    });
+  });
+  document.querySelectorAll('.tl-card').forEach(function(c){
+    c.setAttribute('tabindex','0');
+    c.addEventListener('click',function(){
+      var was=c.classList.contains('open');
+      document.querySelectorAll('.tl-card.open').forEach(function(x){x.classList.remove('open')});
+      if(!was) c.classList.add('open');
+    });
+  });
+})();
+</script>
 </body>
 </html>

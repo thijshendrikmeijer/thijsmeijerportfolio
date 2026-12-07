@@ -64,9 +64,8 @@ nav{position:sticky;top:0;z-index:60;background:rgba(251,250,247,.82);backdrop-f
 .nav-right{display:flex;align-items:center;gap:12px}
 .lang-switch{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;border:2px solid var(--ink);background:#fff;border-radius:40px;padding:7px 12px;line-height:1;transition:background .15s}
 .lang-switch:hover{background:var(--mint)}
-@media(max-width:780px){.nav-right{margin-left:auto;order:2}.nav-burger{order:3;margin-left:10px}}
-@media(max-width:480px){.nav-right{gap:8px}.nav-cta{padding:7px 11px;font-size:12.5px}.lang-switch{padding:6px 9px;font-size:12px}}
-@media(max-width:400px){.logo .dots{display:none}}
+.nav-lang{display:none}
+@media(max-width:780px){.nav-right{display:none}.nav-links a.nav-lang{display:block;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em}}
 .nav-toggle{display:none}
 .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;flex:none}
 .nav-burger span{width:24px;height:2px;background:var(--ink);display:block;border-radius:2px;transition:transform .2s,opacity .2s}
@@ -87,7 +86,7 @@ nav{position:sticky;top:0;z-index:60;background:rgba(251,250,247,.82);backdrop-f
   }
   .nav-links a{padding:16px 28px;border-top:1px solid rgba(28,27,34,.1)}
   .nav-links a::after{display:none}
-  .nav-toggle:checked ~ .nav-links{max-height:240px}
+  .nav-toggle:checked ~ .nav-links{max-height:320px}
   .nav-toggle:checked ~ .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .nav-toggle:checked ~ .nav-burger span:nth-child(2){opacity:0}
   .nav-toggle:checked ~ .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -171,7 +170,8 @@ h2.sec-title{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;fo
 .tl-card:hover{z-index:40;transform:translateY(-1px);box-shadow:var(--shadow)}
 .tl-card .nm{font-size:13px;font-weight:700;line-height:1.2;display:block;color:var(--ink)}
 .tl-card .pop{display:none;margin-top:6px;border-top:2px dotted var(--ink);padding-top:5px}
-.tl-card:hover .pop{display:block}
+.tl-card:hover .pop,.tl-card.open .pop{display:block}
+.tl-card.open{z-index:40;box-shadow:var(--shadow)}
 .tl-card .pop .ds{font-size:11.5px;color:var(--ink-soft);line-height:1.4;display:block;margin-top:4px}
 .tl-card .pop em{font-style:normal;color:var(--ink-soft);font-size:12px;display:block;line-height:1.32}
 .tl-card .pop .d{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);margin-top:5px;display:block}
@@ -297,3 +297,29 @@ h2.sec-title{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;fo
 .proj-body .team-line{font-size:15px;margin-bottom:26px}
 .proj-body .team-line + .team-line{margin-top:-18px}
 .proj-body .team-line b{color:var(--ink)}
+
+/* ---- mobile timeline: one side at a time, tap to open ---- */
+.tl-switch{display:none;gap:8px;margin:4px 0 6px}
+.tl-switch button{font:inherit;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:40px;padding:8px 16px;background:#fff;color:var(--ink);cursor:pointer}
+.tl-switch button.on{background:var(--ink);color:#fff}
+@media(max-width:780px){
+  .tl-switch{display:flex}
+  .tl-legend .mono{display:none}
+  .timeline-wrap{overflow:hidden;padding-top:22px}
+  .timeline{margin-left:-364px}
+  .col-head{display:none}
+  .tl-card{cursor:pointer;width:calc(100vw - 190px);max-width:230px;padding:8px 24px 8px 11px}
+  .tl-card .nm{font-size:12.5px}
+  .tl-card .nm{position:relative}
+  .tl-card::after{content:"+";position:absolute;right:10px;top:7px;font-family:'Space Mono',monospace;font-weight:700;font-size:15px;color:var(--ink-faint)}
+  .tl-card.open::after{content:"–"}
+  /* work side */
+  .tl-work .tl-card.r,.tl-work .bar[style*="50% -"],.tl-work .tl-connect path[d^="M3"]{display:none}
+  /* study side: hide work, mirror study to the right of the spine */
+  .tl-study .tl-card:not(.r),.tl-study .bar[style*="50% +"],.tl-study .tl-connect path[d^="M4"]{display:none}
+  .tl-study .tl-connect{transform:scaleX(-1)}
+  .tl-study .bar[style*="50% - 52px"]{left:calc(50% + 34px)!important}
+  .tl-study .bar[style*="50% - 74px"]{left:calc(50% + 56px)!important}
+  .tl-study .tl-card.r{left:calc(50% + 100px)!important;text-align:left;border-right:2px solid var(--ink)!important;border-left:6px solid var(--c,var(--mint))!important}
+  .tl-study .tl-card.r .pop{text-align:left}
+}

@@ -30,6 +30,7 @@
       <a href="index.html" class="active">Home</a>
       <a href="projects.html">Projecten</a>
       <a href="activities.html">Activiteiten</a>
+      <a href="../index.html" class="nav-lang" hreflang="en" lang="en">EN · English</a>
     </div>
     <div class="nav-right"><a class="lang-switch" href="../index.html" hreflang="en" lang="en" title="English version">EN</a><a href="#contact" class="nav-cta">Contact →</a></div>
   </div>
@@ -85,6 +86,7 @@
       <span><i style="background:#dcd7ca"></i> Bijbanen</span>
     </div>
 
+    <div class="tl-switch"><button type="button" data-side="work" class="on" aria-pressed="true">Werk &amp; rollen</button><button type="button" data-side="study" aria-pressed="false">Studie</button></div>
     <div class="timeline-wrap">
       <div class="timeline">
         <div class="spine"></div>
@@ -201,5 +203,28 @@
   </div>
 </section>
 
+<script>
+(function(){
+  var wrap=document.querySelector('.timeline-wrap'); if(!wrap) return;
+  wrap.classList.add('tl-work');
+  document.querySelectorAll('.tl-card.r').forEach(function(c){var m=(c.getAttribute('style')||'').match(/border-right:\s*6px solid ([^;]+)/); if(m) c.style.setProperty('--c',m[1].trim())});
+  document.querySelectorAll('.tl-switch button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tl-switch button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+      wrap.classList.toggle('tl-work',b.dataset.side==='work');
+      wrap.classList.toggle('tl-study',b.dataset.side==='study');
+      document.querySelectorAll('.tl-card.open').forEach(function(c){c.classList.remove('open')});
+    });
+  });
+  document.querySelectorAll('.tl-card').forEach(function(c){
+    c.setAttribute('tabindex','0');
+    c.addEventListener('click',function(){
+      var was=c.classList.contains('open');
+      document.querySelectorAll('.tl-card.open').forEach(function(x){x.classList.remove('open')});
+      if(!was) c.classList.add('open');
+    });
+  });
+})();
+</script>
 </body>
 </html>
